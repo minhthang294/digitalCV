@@ -1,0 +1,699 @@
+/* --- Laptop Styles (1024px and above) --- */
+@media (min-width: 1024px) {
+  /* --- Global Styles --- */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #333;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+  }
+
+  .section-title-container {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px 0;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* --- Banner Section --- */
+  #banner {
+    position: relative;
+    text-align: center;
+    color: #fff;
+  }
+
+  #banner img {
+    width: 100%;
+    filter: brightness(50%);
+    height: 500px;
+    object-fit: cover;
+  }
+
+  .banner-text {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .banner-text h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  /* --- Navbar Section --- */
+  #nav-bar {
+    text-align: center;
+  }
+
+  #nav-bar .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #nav-bar a {
+    text-decoration: none;
+    color: #333;
+    padding: 20px;
+    border-left: 1px solid #ccc;
+    text-transform: uppercase;
+  }
+
+  #nav-bar a:last-child {
+    border-right: 1px solid #ccc;
+  }
+
+  .nav-avatar {
+    padding: 0 40px;
+  }
+
+  .nav-avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 10px solid #fff;
+    position: relative;
+    top: -70px;
+    margin-bottom: -70px;
+  }
+
+  /* --- Personal Info Section --- */
+  #about .container {
+    display: flex;
+    padding: 40px 20px;
+    align-items: flex-start;
+  }
+
+  #target {
+    width: 50%;
+    padding-left: 140px;
+    padding-right: 40px;
+  }
+
+  #personal-info {
+    width: 50%;
+    padding-left: 40px;
+    padding-right: 140px;
+    border-left: 1px solid #ccc;
+  }
+
+  #personal-info ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  #personal-info li {
+    margin-bottom: 10px;
+  }
+
+  #personal-info span {
+    font-weight: bold;
+  }
+
+  .info-icons {
+    margin-top: 10px;
+  }
+
+  .info-icons i {
+    color: #007bff;
+    margin-right: 10px;
+  }
+
+  /* --- Job Info Section --- */
+  #job-info {
+    padding: 40px 0;
+  }
+
+  .job-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+    align-items: flex-start;
+  }
+
+  .job-info-item {
+    border: 1px solid #ccc;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .job-info-item .section-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .item-content {
+    flex-grow: 1;
+  }
+
+  .btn-view-more {
+    margin-top: auto;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+  }
+
+  .btn-view-more:hover {
+    background-color: #0056b3;
+  }
+
+  /* Hobbies */
+  .hobby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hobby i {
+    font-size: 20px;
+    border: 1px solid #007bff;
+    color: #007bff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  /* Languages and Skills */
+  .language p,
+  .skill p {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .skill-bar {
+    background: #199cdb;
+    display: inline-block;
+    height: 2px;
+    margin-right: 10px;
+    width: 45px;
+  }
+
+  .skill-bar-off {
+    background: #ccc;
+    display: inline-block;
+    height: 2px;
+    margin-right: 10px;
+    width: 45px;
+  }
+
+  .item {
+    margin-bottom: 20px;
+  }
+
+  .item h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .item p {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .item em {
+    font-style: italic;
+  }
+
+  .item ul {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+
+  .item ul li {
+    margin-bottom: 10px;
+  }
+
+  .section-title-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .section-title-container .section-title {
+    flex-basis: 75%;
+    margin-bottom: 0;
+  }
+
+  .section-title-container i {
+    flex-basis: 25%;
+    text-align: center;
+    font-size: 36px;
+    color: #007bff;
+  }
+
+  /* --- Certificate Section --- */
+  #certificate {
+    padding: 40px 0;
+    background: #f9f9f9;
+  }
+
+  #certificate .container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+  }
+
+  #certificate .section-title-container {
+    padding: 40px 0 30px 0;
+    border: none;
+    display: block;
+  }
+
+  .certificate-grid {
+    display: flex;
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  .certificate-item {
+    flex-basis: 50%;
+    max-width: 50%;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .certificate-item img {
+    width: 40%;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+  }
+
+  .certificate-content {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .certificate-content h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .certificate-content p {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .cert-left {
+    border-right: 1px solid #d6c08d;
+  }
+
+  .certificate-grid:first-of-type .certificate-item {
+    border-bottom: 1px solid #d6c08d;
+    padding-bottom: 40px;
+    padding-top: 0;
+  }
+
+  .certificate-divider {
+    border: none;
+    height: 1px;
+    background-color: #d6c08d;
+    width: 100%;
+    margin: 40px 0;
+  }
+
+  .certificate-grid:last-of-type .cert-left {
+    border-right: none;
+  }
+
+  .empty-item {
+    visibility: hidden;
+  }
+
+  /* --- Projects Section --- */
+  #projects {
+    padding: 40px 0;
+    background: #f7f7f7;
+  }
+
+  #projects .container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+  }
+
+  #projects .section-title-container {
+    padding: 40px 0 30px 0;
+    border-bottom: none;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .project-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-header {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .project-title-text {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .project-meta {
+    display: flex;
+    padding: 10px 20px;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .meta-item {
+    font-size: 12px;
+    color: #333;
+    display: flex;
+    align-items: center;
+  }
+
+  .meta-year {
+    background-color: #007bff;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .meta-item i {
+    margin-right: 5px;
+    color: #333;
+    font-size: 14px;
+  }
+
+  .project-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    flex-grow: 1;
+  }
+
+  .project-details-table tr {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .project-details-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .detail-label {
+    width: 25%;
+    padding: 15px 10px;
+    font-weight: bold;
+    color: #333;
+    background-color: #f0f0f0;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .detail-content {
+    width: 75%;
+    padding: 15px 20px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .row-description {
+    background-color: #f7f7f7;
+  }
+
+  .row-description .detail-label {
+    background-color: #f0f0f0;
+  }
+
+  .row-task {
+    background-color: #eee;
+  }
+
+  .row-task .detail-label {
+    background-color: #e0e0e0;
+  }
+
+  .row-tech {
+    background-color: #f7f7f7;
+  }
+
+  .row-tech .detail-label {
+    background-color: #f0f0f0;
+  }
+
+  .detail-content ul {
+    padding-left: 15px;
+    margin-top: 0;
+    margin-bottom: 0;
+    list-style-type: disc;
+  }
+
+  .detail-content li {
+    margin-bottom: 5px;
+  }
+
+  /* --- Footer Section --- */
+  #contact {
+    padding: 40px 0;
+    margin-top: 40px;
+  }
+
+  #contact .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  #contact .section-title {
+    margin-bottom: 30px;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: inline-block;
+    margin: 0 15px;
+    padding: 10px 0;
+  }
+
+  .contact-item i {
+    font-size: 24px;
+    margin-right: 10px;
+    color: #007bff;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .contact-item span {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .social-links {
+    margin-bottom: 20px;
+  }
+
+  .social-link {
+    font-size: 24px;
+    margin: 0 10px;
+    transition: color 0.3s;
+    background-color: #007bff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .social-link i {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .social-link:hover {
+    background-color: #199cdb;
+  }
+
+  .copyright {
+    font-size: 12px;
+  }
+
+  /* --- Email Form Section --- */
+  #email-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+  }
+
+  .email-form-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .email-form-box {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .email-form-box h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 24px;
+  }
+
+  .email-form-box p {
+    margin-bottom: 30px;
+    color: #666;
+    font-size: 14px;
+  }
+
+  .email-form-box .form-group {
+    margin-bottom: 20px;
+  }
+
+  .email-form-box .form-control {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .email-form-box .btn-primary {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+  }
+
+  .email-form-box .btn-primary:hover {
+    background-color: #0056b3;
+  }
+
+  /* --- Main Content Hidden by Default --- */
+  #main-content.hide {
+    display: none;
+  }
+
+  #main-content {
+    display: block;
+  }
+
+  .hide {
+    display: none !important;
+  }
+
+  /* --- Job Info Item Hidden Content --- */
+  .job-info-item .item:nth-child(n + 2) {
+    display: none;
+  }
+
+  .job-info-item.expanded .item {
+    display: block;
+  }
+}

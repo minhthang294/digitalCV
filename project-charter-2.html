@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    
+    <title>Project Charter - QUẢN LÝ THÚ CƯNG</title>
+
+    <style>
+      :root {
+        --main-border-color: #0000FF;
+        --card-bg: #F0F8FF;
+        --header-text: #0033cc;
+        --timeline-circle: #7b68ee;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        border: 10px solid var(--main-border-color);
+        background-color: var(--main-border-color);
+        display: grid;
+        grid-template-columns: 1fr 1fr 350px;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        padding: 0;
+      }
+
+      .project-header {
+        grid-column: 1 / -1;
+        background: white;
+        padding: 20px;
+        text-align: center;
+      }
+      .project-header h1 {
+        margin: 0;
+        color: var(--header-text);
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 10px;
+        text-decoration: none;
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .dash-card {
+        background-color: var(--card-bg);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dash-card h2 {
+        color: var(--header-text);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 10px;
+      }
+
+      .area-goals { grid-column: 1 / 2; grid-row: 2 / 3; }
+      .area-team  { grid-column: 2 / 3; grid-row: 2 / 3; }
+      .area-scopes { grid-column: 1 / 2; grid-row: 3 / 4; }
+      .area-primary { grid-column: 2 / 3; grid-row: 3 / 4; }
+      
+      .area-timeline { 
+        grid-column: 3 / 4; 
+        grid-row: 2 / 4; 
+        background-color: #eef2ff;
+      }
+
+      /* GOALS */
+      .goal-list { list-style: none; padding: 0; }
+      .goal-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .goal-item i { font-size: 1.5rem; margin-right: 15px; color: #333; }
+      .goal-content strong { display: block; margin-bottom: 4px; color: #000; }
+      .goal-content p { margin: 0; font-size: 0.9rem; color: #555; }
+
+      /* TEAM */
+      .member-item { display: flex; align-items: center; margin-bottom: 20px; }
+      .member-avatar {
+        width: 40px; height: 40px; background-color: #333;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        color: white; margin-right: 15px;
+      }
+      .member-info strong { display: block; color: #000; }
+      .member-info span { font-size: 0.9rem; color: #666; }
+
+      /* SCOPES */
+      .scope-container { display: flex; justify-content: space-between; }
+      .scope-col { width: 48%; }
+      .scope-header { font-weight: 800; margin-bottom: 10px; display: block; }
+      .scope-list { padding-left: 20px; font-size: 0.9rem; }
+      .scope-list li { margin-bottom: 5px; }
+
+      /* PRIMARY */
+      .primary-item { display: flex; margin-bottom: 15px; }
+      .q-icon {
+        background: #333; color: white; width: 24px; height: 24px;
+        border-radius: 50%; text-align: center; line-height: 24px;
+        font-size: 14px; margin-right: 10px; flex-shrink: 0;
+      }
+
+      /* TIMELINE */
+      .timeline-wrapper { position: relative; padding-left: 10px; }
+      .timeline-wrapper::before {
+        content: ''; position: absolute; left: 30px; top: 0; bottom: 0;
+        width: 1px; background: #ccc; z-index: 0;
+      }
+      .timeline-event {
+        position: relative; margin-bottom: 30px; display: flex;
+        align-items: flex-start; z-index: 1;
+      }
+      .timeline-circle {
+        width: 40px; height: 40px; background-color: var(--timeline-circle);
+        color: white; border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; font-weight: bold; margin-right: 15px;
+        flex-shrink: 0; border: 3px solid #eef2ff;
+      }
+      .timeline-content { padding-top: 8px; }
+      .timeline-title { font-weight: 700; display: block; color: #000; margin-bottom: 4px; }
+      .timeline-desc { font-size: 0.85rem; color: #666; margin: 0; }
+
+      @media (max-width: 1024px) {
+        .dashboard-container { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+        .area-timeline { grid-column: 1 / -1; grid-row: auto; }
+        .area-goals, .area-team, .area-scopes, .area-primary { grid-column: auto; grid-row: auto; }
+      }
+      @media (max-width: 768px) {
+        .dashboard-container { grid-template-columns: 1fr; border-width: 5px; gap: 5px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="dashboard-container">
+        
+        <div class="project-header">
+            <a href="index.html" class="back-link"><i class="bx bx-arrow-back"></i> Quay lại Digital CV</a>
+            <h1>Trang Web Quản Lý Thú Cưng</h1>
+            <p style="color: #666;">Project Charter</p>
+        </div>
+
+        <div class="dash-card area-goals">
+            <h2>Goals</h2>
+            <div class="goal-list">
+                <div class="goal-item">
+                    <i class='bx bx-data'></i>
+                    <div class="goal-content">
+                        <strong>Quản lý dữ liệu</strong>
+                        <p>Lưu trữ và quản lý thông tin thú cưng (giống, cân nặng, tiêm chủng...).</p>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <i class='bx bx-edit'></i>
+                    <div class="goal-content">
+                        <strong>Thao tác CRUD</strong>
+                        <p>Thực hiện các chức năng: Thêm mới, Xem, Sửa, và Xóa thú cưng.</p>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <i class='bx bx-save'></i>
+                    <div class="goal-content">
+                        <strong>Local Storage</strong>
+                        <p>Lưu dữ liệu cục bộ trên trình duyệt để không bị mất khi reload.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-card area-team">
+            <h2>Team</h2>
+            <div class="member-item">
+                <div class="member-avatar"><i class='bx bxs-user-circle'></i></div>
+                <div class="member-info">
+                    <strong>Phạm Minh Thắng</strong>
+                    <span>Full-stack Developer (Frontend, Logic, Database Design)</span>
+                </div>
+            </div>
+            <div class="member-item">
+                <div class="member-avatar"><i class='bx bxs-dog'></i></div>
+                <div class="member-info">
+                    <strong>Chủ thú cưng</strong>
+                    <span>Người dùng cuối của hệ thống</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-card area-scopes">
+            <h2>Scopes</h2>
+            <div class="scope-container">
+                <div class="scope-col">
+                    <span class="scope-header">IN (Chức năng)</span>
+                    <ul class="scope-list">
+                        <li>Form nhập liệu (Validation)</li>
+                        <li>Hiển thị danh sách thú cưng</li>
+                        <li>Tính năng BMI/Sức khỏe</li>
+                        <li>Lưu trữ Local Storage</li>
+                        <li>Giao diện CRUD trực quan</li>
+                    </ul>
+                </div>
+                <div class="scope-col">
+                    <span class="scope-header">OUT (Ngoài phạm vi)</span>
+                    <ul class="scope-list">
+                        <li>Server Backend thực tế</li>
+                        <li>Tích hợp Camera/AI</li>
+                        <li>Thanh toán dịch vụ</li>
+                        <li>Đồng bộ hóa đám mây</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-card area-primary">
+            <h2>Primary</h2>
+            <div class="primary-item">
+                <div class="q-icon">?</div>
+                <div>
+                    <strong>Logic cốt lõi</strong>
+                    <p style="font-size: 0.9rem; margin:0; color:#666;">
+                        Xử lý mảng dữ liệu (Array), thao tác DOM để render danh sách, và lưu trữ Persistent Storage.
+                    </p>
+                </div>
+            </div>
+            <div class="primary-item">
+                <div class="q-icon">?</div>
+                <div>
+                    <strong>Thách thức</strong>
+                    <p style="font-size: 0.9rem; margin:0; color:#666;">
+                        Validation dữ liệu đầu vào chặt chẽ và xử lý logic tính toán sức khỏe thú cưng.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-card area-timeline">
+            <h2>Timeline</h2>
+            <div class="timeline-wrapper">
+                
+                <div class="timeline-event">
+                    <div class="timeline-circle">01</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 1</span>
+                        <p class="timeline-desc">Lập kế hoạch, Wireframe & Requirement</p>
+                    </div>
+                </div>
+
+                <div class="timeline-event">
+                    <div class="timeline-circle">02</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 2-3</span>
+                        <p class="timeline-desc">Xây dựng HTML Form & Layout CSS</p>
+                    </div>
+                </div>
+
+                <div class="timeline-event">
+                    <div class="timeline-circle">03</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 4-5</span>
+                        <p class="timeline-desc">Phát triển JS: CRUD Operations</p>
+                    </div>
+                </div>
+
+                <div class="timeline-event">
+                    <div class="timeline-circle">04</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 6</span>
+                        <p class="timeline-desc">Tích hợp Local Storage</p>
+                    </div>
+                </div>
+
+                <div class="timeline-event">
+                    <div class="timeline-circle">05</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 7-8</span>
+                        <p class="timeline-desc">Validation Form & Styling nâng cao</p>
+                    </div>
+                </div>
+
+                 <div class="timeline-event">
+                    <div class="timeline-circle">06</div>
+                    <div class="timeline-content">
+                        <span class="timeline-title">Tuần 9-10</span>
+                        <p class="timeline-desc">Testing, Fix bugs & Hoàn thiện</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
