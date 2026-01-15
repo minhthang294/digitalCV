@@ -95,6 +95,8 @@ document.addEventListener('DOMContentLoaded', function() {
   socialLinks.forEach(link => {
     // Icons are sized at 16px inside a 30-40px button for desktop
     // They will scale responsively with the button
+    link.style.width = '16px';
+    link.style.height = '16px';
   });
 });
 
@@ -103,5 +105,7 @@ window.addEventListener('beforeunload', function(e) {
   const email = sessionStorage.getItem('userEmail');
   if (email && mainContent.style.display !== 'none') {
     // Session storage will persist, but warn user
+    e.preventDefault();
+    return 'Bạn có chắc chắn muốn tải lại trang? Session sẽ được lưu lại.';
   }
 });
